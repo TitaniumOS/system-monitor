@@ -11,14 +11,14 @@
 
 class HistoryGraph;
 
-namespace cutefish::ui {
+namespace titanium::ui {
 class Icon;
 class Label;
-} // namespace cutefish::ui
+} // namespace titanium::ui
 
 // A selectable plate in the sidebar: draws its selection and focus, and
 // clicks select it.
-class SidebarButton : public cutefish::ui::View
+class SidebarButton : public titanium::ui::View
 {
 public:
     void setSelected(bool selected);
@@ -32,12 +32,12 @@ public:
 
 protected:
     // The selection tint and its border.
-    virtual cutefish::ui::Color accentColor() const = 0;
-    void paint(cutefish::ui::Painter& painter) override;
-    void pointerPress(const cutefish::ui::PointerEvent& event) override;
-    void pointerRelease(const cutefish::ui::PointerEvent& event) override;
-    bool keyPress(const cutefish::ui::KeyEvent& event) override;
-    bool keyRelease(const cutefish::ui::KeyEvent& event) override;
+    virtual titanium::ui::Color accentColor() const = 0;
+    void paint(titanium::ui::Painter& painter) override;
+    void pointerPress(const titanium::ui::PointerEvent& event) override;
+    void pointerRelease(const titanium::ui::PointerEvent& event) override;
+    bool keyPress(const titanium::ui::KeyEvent& event) override;
+    bool keyRelease(const titanium::ui::KeyEvent& event) override;
 
 private:
     bool m_selected = false;
@@ -53,25 +53,25 @@ public:
 
     void setCount(std::string count);
 
-    cutefish::ui::SizeF sizeHint() const override { return {0, 36}; }
+    titanium::ui::SizeF sizeHint() const override { return {0, 36}; }
     // Not a Tab stop, unlike the cards.
     bool acceptsFocus() const override { return false; }
 
 protected:
-    cutefish::ui::Color accentColor() const override;
+    titanium::ui::Color accentColor() const override;
     void layout() override;
 
 private:
-    cutefish::ui::Icon* m_icon;
-    cutefish::ui::Label* m_title;
-    cutefish::ui::Label* m_count;
+    titanium::ui::Icon* m_icon;
+    titanium::ui::Label* m_title;
+    titanium::ui::Label* m_count;
 };
 
 // A resource's card in the sidebar: its value now and a minute of history.
 class SummaryCard : public SidebarButton
 {
 public:
-    SummaryCard(std::string title, std::string icon, cutefish::ui::Color color);
+    SummaryCard(std::string title, std::string icon, titanium::ui::Color color);
 
     void setValue(std::string value);
     void setSubtitle(std::string subtitle);
@@ -79,17 +79,17 @@ public:
     void setMaximum(double maximum);
     void setScaleFloor(double floor);
 
-    cutefish::ui::SizeF sizeHint() const override { return {0, 96}; }
+    titanium::ui::SizeF sizeHint() const override { return {0, 96}; }
 
 protected:
-    cutefish::ui::Color accentColor() const override { return m_color; }
+    titanium::ui::Color accentColor() const override { return m_color; }
     void layout() override;
 
 private:
-    cutefish::ui::Color m_color;
-    cutefish::ui::Icon* m_icon;
-    cutefish::ui::Label* m_title;
-    cutefish::ui::Label* m_value;
-    cutefish::ui::Label* m_subtitle;
+    titanium::ui::Color m_color;
+    titanium::ui::Icon* m_icon;
+    titanium::ui::Label* m_title;
+    titanium::ui::Label* m_value;
+    titanium::ui::Label* m_subtitle;
     HistoryGraph* m_graph;
 };

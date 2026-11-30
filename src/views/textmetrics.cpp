@@ -7,7 +7,7 @@
 
 #include <cmath>
 
-using namespace cutefish::ui;
+using namespace titanium::ui;
 
 TextMetrics textMetrics(const Label* label)
 {
