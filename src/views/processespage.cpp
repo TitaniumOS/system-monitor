@@ -111,7 +111,7 @@ protected:
             fill = tint(theme.secondBackground, theme.text.withAlpha(0.06));
         else if (m_hovered)
             fill = tint(theme.secondBackground, theme.text.withAlpha(0.025));
-        painter.fillRoundedRect(localRect(), geometry().height / 2, fill);
+        painter.fillRoundedRect(localRect(), Theme::current().bigRadius, fill);
     }
 
     void pointerEnter() override
