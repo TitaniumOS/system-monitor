@@ -66,6 +66,10 @@ install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 titanium_add_translations(titanium-system-monitor SOURCES src DESKTOP_FILES titanium-system-monitor.desktop)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/titanium-system-monitor.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
+# The application's AppStream metainfo, so the software catalog
+# (the App Store) describes it.
+install(FILES org.titanium.system-monitor.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
